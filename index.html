@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book time with Christina</title>
+
+  <!-- Rich link preview (Open Graph + Twitter Card) -->
+  <meta property="og:title" content="Book time with Christina ✨" />
+  <meta property="og:description" content="Spots are limited — grab yours before they're gone." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Book time with Christina ✨" />
+  <meta name="twitter:description" content="Spots are limited — grab yours before they're gone." />
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #1a1310;
+    --paper:    #faf8f5;
+    --warm:     #f0ebe3;
+    --accent:   #7c5c8a;
+    --accent-d: #5e4469;
+    --muted:    #7a6f68;
+    --avail:    #2d6a4f;
+    --avail-bg: #eaf5ef;
+    --sold:     #d9534f;
+    --sold-bg:  #fdf0ef;
+    --border:   #e2dbd3;
+    --gold:     #c49a3c;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px 80px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+    max-width: 560px;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 400;
+    line-height: 1.3;
+    color: #5a4f48;
+    letter-spacing: .02em;
+    margin-bottom: 10px;
+  }
+
+  h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+  .subhead {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 560px;
+    overflow: hidden;
+    box-shadow: 0 2px 24px rgba(26,19,16,.06);
+  }
+
+  /* ── Watchers bar ── */
+  .watchers-bar {
+    background: var(--warm);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    margin-left: -8px;
+    flex-shrink: 0;
+  }
+  .avatar:first-child { margin-left: 0; }
+
+  .watcher-text {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .watcher-text strong { color: var(--ink); font-weight: 600; }
+
+  .pulse-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #e63757;
+    flex-shrink: 0;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.7); }
+  }
+
+  /* ── Calendar header ── */
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px 8px;
+  }
+
+  .month-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+  }
+
+  .nav-btn {
+    width: 34px; height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    font-size: 16px;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); background: #f5f0f7; }
+
+  /* ── Day labels ── */
+  .day-labels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 4px 16px;
+    gap: 4px;
+  }
+  .day-label {
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+
+  /* ── Grid ── */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    padding: 4px 16px 16px;
+  }
+
+  .day-cell {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: default;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all .15s;
+    border: 1.5px solid transparent;
+  }
+
+  .day-cell.empty { background: none; }
+
+  .day-cell.closed {
+    color: #ddd;
+    background: none;
+    cursor: default;
+  }
+
+  .day-cell.past {
+    color: #ccc;
+  }
+
+  .day-cell.available {
+    background: var(--avail-bg);
+    color: var(--avail);
+    cursor: pointer;
+    border-color: transparent;
+  }
+  .day-cell.available:hover {
+    background: #d8f0e4;
+    border-color: var(--avail);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(45,106,79,.15);
+  }
+
+  .day-cell.limited {
+    background: #fff8e8;
+    color: var(--gold);
+    cursor: pointer;
+  }
+  .day-cell.limited:hover {
+    background: #ffeec4;
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .day-cell.booked {
+    background: var(--sold-bg);
+    color: #c0a0a0;
+    cursor: not-allowed;
+  }
+
+  .day-cell.selected {
+    background: var(--accent) !important;
+    color: #fff !important;
+    border-color: var(--accent-d) !important;
+    transform: scale(1.06) !important;
+    box-shadow: 0 4px 14px rgba(124,92,138,.35) !important;
+    z-index: 2;
+  }
+
+  .day-cell.today .day-num::after {
+    content: '';
+    display: block;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin: 2px auto 0;
+  }
+  .day-cell.selected .day-num::after { background: #fff; }
+
+  .day-num { line-height: 1; }
+
+  .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .available .dot { background: var(--avail); }
+  .limited .dot   { background: var(--gold); }
+  .selected .dot  { background: rgba(255,255,255,.7); }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    gap: 16px;
+    padding: 0 20px 14px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 9px; height: 9px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── Divider ── */
+  .divider { height: 1px; background: var(--border); margin: 0 20px; }
+
+  /* ── Slot picker ── */
+  .slot-section {
+    padding: 18px 20px;
+  }
+  .slot-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .slots {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .slot-btn {
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: none;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .slot-btn:hover { border-color: var(--accent); color: var(--accent); background: #fdf5f1; }
+  .slot-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .slot-btn.slot-full { color: #ccc; border-color: var(--border); cursor: not-allowed; text-decoration: line-through; }
+
+  .no-date-msg {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── Summary + CTA ── */
+  .summary-section {
+    padding: 18px 20px 20px;
+    background: var(--warm);
+    border-top: 1px solid var(--border);
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .price-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .price-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--ink);
+  }
+  .price-val sup {
+    font-size: 16px;
+    vertical-align: super;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .price-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .selection-summary {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    min-height: 20px;
+    line-height: 1.5;
+  }
+  .selection-summary span { color: var(--ink); font-weight: 500; }
+
+  .cta-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    letter-spacing: .02em;
+  }
+  .cta-btn:hover { background: var(--accent-d); transform: translateY(-1px); }
+  .cta-btn:active { transform: translateY(0); }
+  .cta-btn:disabled {
+    background: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .secure-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .secure-note svg { vertical-align: middle; margin-right: 4px; }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 400px) {
+    .day-cell { font-size: 11px; border-radius: 7px; }
+    .cal-grid { gap: 2px; padding: 4px 10px 12px; }
+    .day-labels { padding: 4px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Book time with <em>Christina</em></h1>
+</div>
+
+<div class="card">
+
+  <!-- Watchers bar -->
+  <div class="watchers-bar">
+    <div class="pulse-dot"></div>
+    <div class="avatars" id="avatarList"></div>
+    <div class="watcher-text">
+      <strong>7 people</strong> are viewing this right now
+    </div>
+  </div>
+
+  <!-- Calendar nav -->
+  <div class="cal-header">
+    <button class="nav-btn" id="prevBtn" onclick="changeMonth(-1)">&#8592;</button>
+    <div class="month-label" id="monthLabel"></div>
+    <button class="nav-btn" id="nextBtn" onclick="changeMonth(1)">&#8594;</button>
+  </div>
+
+  <!-- Day labels -->
+  <div class="day-labels">
+    <div class="day-label">Su</div>
+    <div class="day-label">Mo</div>
+    <div class="day-label">Tu</div>
+    <div class="day-label">We</div>
+    <div class="day-label">Th</div>
+    <div class="day-label">Fr</div>
+    <div class="day-label">Sa</div>
+  </div>
+
+  <!-- Grid -->
+  <div class="cal-grid" id="calGrid"></div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--avail-bg);border:1.5px solid var(--avail)"></div>Available</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff8e8;border:1.5px solid var(--gold)"></div>Limited</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--sold-bg);border:1.5px solid #e4b0ae"></div>Fully booked</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Time slots -->
+  <div class="slot-section">
+    <div class="slot-label">Available times</div>
+    <div class="slots" id="slotContainer">
+      <div class="no-date-msg">Select a date above to see times</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Summary + CTA -->
+  <div class="summary-section">
+    <div class="price-row">
+      <div>
+        <div class="price-label">Session fee</div>
+        <div class="price-sub">No hidden charges</div>
+      </div>
+      <div class="price-val"><sup>$</sup>50</div>
+    </div>
+    <div class="selection-summary" id="selectionSummary">No date or time selected yet.</div>
+    <button class="cta-btn" id="ctaBtn" disabled onclick="bookNow()">Select a date to continue</button>
+    <div class="secure-note">
+      <svg width="11" height="13" viewBox="0 0 11 13" fill="none"><rect x="1" y="5" width="9" height="7" rx="1.5" stroke="#7a6f68" stroke-width="1.2"/><path d="M3 5V3.5a2.5 2.5 0 015 0V5" stroke="#7a6f68" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Secure checkout — cancel anytime before your session
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── State ──────────────────────────────────────
+  const today = new Date();
+  let viewYear  = today.getFullYear();
+  let viewMonth = today.getMonth();
+  let selectedDate = null;
+  let selectedSlot = null;
+
+  // Seeded availability — deterministic so it doesn't change on render
+  function dateKey(y, m, d) { return `${y}-${m}-${d}`; }
+
+  function getStatus(y, m, d) {
+    const dt = new Date(y, m, d);
+    if (dt < new Date(today.getFullYear(), today.getMonth(), today.getDate())) return 'past';
+    const day = dt.getDay();
+    // Tue(2) & Wed(3) are closed
+    if (day === 2 || day === 3) return 'closed';
+    // Sundays: pick the 2nd Sunday of the month as "limited", rest booked
+    if (day === 0) {
+      // find all Sundays in this month
+      const sundays = [];
+      for (let x = 1; x <= new Date(y, m + 1, 0).getDate(); x++) {
+        if (new Date(y, m, x).getDay() === 0) sundays.push(x);
+      }
+      return d === sundays[1] ? 'limited' : 'booked';
+    }
+    const hash = (d * 7 + m * 31 + y) % 10;
+    if (hash < 3) return 'booked';
+    if (hash < 5) return 'limited';
+    return 'available';
+  }
+
+  // 2 afternoon slots only
+  const allSlots = ['4:00 PM','7:00 PM'];
+  function getSlotsForStatus(status) {
+    if (status === 'available') return allSlots.map(s => ({ time: s, full: false }));
+    if (status === 'limited')   return allSlots.map((s, i) => ({ time: s, full: i === 0 }));
+    return [];
+  }
+
+  // ── Avatars — single-letter initials ──────────
+  const avatarColors   = ['#7c5c8a','#2d6a4f','#c49a3c','#5b5ea6','#c8374f','#3a7fc8','#4a7c59'];
+  const avatarInitials = ['L','J','A','T','S','O','C'];
+  const avatarList     = document.getElementById('avatarList');
+  avatarColors.forEach((color, i) => {
+    const el = document.createElement('div');
+    el.className = 'avatar';
+    el.style.background = color;
+    el.textContent = avatarInitials[i];
+    avatarList.appendChild(el);
+  });
+
+  // ── Calendar render ────────────────────────────
+  const MONTHS = ['January','February','March','April','May','June',
+                  'July','August','September','October','November','December'];
+
+  function renderCalendar() {
+    document.getElementById('monthLabel').textContent =
+      `${MONTHS[viewMonth]} ${viewYear}`;
+
+    // Disable prev if current month
+    document.getElementById('prevBtn').disabled =
+      viewYear === today.getFullYear() && viewMonth === today.getMonth();
+
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    // Empty cells
+    for (let i = 0; i < firstDay; i++) {
+      const el = document.createElement('div');
+      el.className = 'day-cell empty';
+      grid.appendChild(el);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const status = getStatus(viewYear, viewMonth, d);
+      const isToday = (viewYear === today.getFullYear() &&
+                       viewMonth === today.getMonth() &&
+                       d === today.getDate());
+      const isSelected = (selectedDate &&
+                          selectedDate.y === viewYear &&
+                          selectedDate.m === viewMonth &&
+                          selectedDate.d === d);
+
+      const el = document.createElement('div');
+      el.className = `day-cell ${status}${isToday ? ' today' : ''}${isSelected ? ' selected' : ''}`;
+
+      const numEl = document.createElement('div');
+      numEl.className = 'day-num';
+      numEl.textContent = d;
+      el.appendChild(numEl);
+
+      if (status === 'available' || status === 'limited') {        const dot = document.createElement('div');
+        dot.className = 'dot';
+        el.appendChild(dot);
+        el.addEventListener('click', () => selectDate(viewYear, viewMonth, d, status));
+      }
+
+      grid.appendChild(el);
+    }
+  }
+
+  // ── Date selection ─────────────────────────────
+  function selectDate(y, m, d, status) {
+    selectedDate = { y, m, d, status };
+    selectedSlot = null;
+    renderCalendar();
+    renderSlots(status);
+    updateSummary();
+  }
+
+  function renderSlots(status) {
+    const container = document.getElementById('slotContainer');
+    container.innerHTML = '';
+    const slots = getSlotsForStatus(status);
+    slots.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = `slot-btn${s.full ? ' slot-full' : ''}`;
+      btn.textContent = s.time;
+      btn.disabled = s.full;
+      if (!s.full) {
+        btn.addEventListener('click', () => selectSlot(s.time, btn));
+      }
+      container.appendChild(btn);
+    });
+  }
+
+  function selectSlot(time, btn) {
+    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSlot = time;
+    updateSummary();
+  }
+
+  // ── Summary ────────────────────────────────────
+  function updateSummary() {
+    const el   = document.getElementById('selectionSummary');
+    const cta  = document.getElementById('ctaBtn');
+
+    if (!selectedDate) {
+      el.innerHTML = 'No date or time selected yet.';
+      cta.textContent = 'Select a date to continue';
+      cta.disabled = true;
+      return;
+    }
+
+    const dateStr = `${MONTHS[selectedDate.m]} ${selectedDate.d}, ${selectedDate.y}`;
+
+    if (!selectedSlot) {
+      el.innerHTML = `<span>${dateStr}</span> — pick a time above`;
+      cta.textContent = 'Choose a time to continue';
+      cta.disabled = true;
+      return;
+    }
+
+    el.innerHTML = `<span>${dateStr}</span> at <span>${selectedSlot}</span>`;
+    cta.textContent = 'Book for $50 →';
+    cta.disabled = false;
+  }
+
+  // ── Month nav ──────────────────────────────────
+  function changeMonth(dir) {
+    viewMonth += dir;
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    if (viewMonth < 0)  { viewMonth = 11; viewYear--; }
+    selectedDate = null;
+    selectedSlot = null;
+    renderCalendar();
+    document.getElementById('slotContainer').innerHTML =
+      '<div class="no-date-msg">Select a date above to see times</div>';
+    updateSummary();
+  }
+
+  // ── Book ───────────────────────────────────────
+  function bookNow() {
+    if (!selectedDate || !selectedSlot) return;
+    const dateStr = `${MONTHS[selectedDate.m]} ${selectedDate.d}`;
+    showToast(`✓ Booking confirmed — ${dateStr} at ${selectedSlot}`);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ── Init ───────────────────────────────────────
+  renderCalendar();
+  updateSummary();
+</script>
+</body>
+</html>
